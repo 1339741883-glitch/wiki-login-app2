@@ -1,5 +1,6 @@
 target/
 app-run*.log
+screenshots/
 
 # Office temporary lock files
 ~$*
