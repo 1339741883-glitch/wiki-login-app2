@@ -48,3 +48,23 @@ if (categoryForm) {
         }
     });
 }
+
+// Register form: username, password and matching confirmation are required.
+var registerForm = document.getElementById('registerForm');
+if (registerForm) {
+    registerForm.addEventListener('submit', function (e) {
+        var username = document.getElementById('username').value.trim();
+        var password = document.getElementById('password').value.trim();
+        var confirm = document.getElementById('confirm').value.trim();
+        var errorBox = document.getElementById('registerError');
+        if (!username || !password || !confirm) {
+            e.preventDefault();
+            errorBox.textContent = 'Please fill in all fields.';
+        } else if (password !== confirm) {
+            e.preventDefault();
+            errorBox.textContent = 'The two passwords do not match.';
+        } else {
+            errorBox.textContent = '';
+        }
+    });
+}

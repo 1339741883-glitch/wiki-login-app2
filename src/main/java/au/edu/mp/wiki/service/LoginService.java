@@ -35,4 +35,30 @@ public class LoginService {
         }
         return Optional.empty();
     }
+
+    /**
+     * Validates and saves a new account.
+     *
+     * @param username  login name chosen by the user
+     * @param password  chosen password
+     * @param confirm   repeated password typed on the form
+     * @return null when the account is created; otherwise an error message to show
+     */
+    public String register(String username, String password, String confirm) {
+        String name = username == null ? "" : username.trim();
+        if (name.isBlank()) {
+            return "Username cannot be empty.";
+        }
+        if (password == null || password.isBlank()) {
+            return "Password cannot be empty.";
+        }
+        if (!password.equals(confirm)) {
+            return "The two passwords do not match.";
+        }
+        if (adminRepository.findByUsername(name).isPresent()) {
+            return "This username is already taken. Please choose another.";
+        }
+        boolean saved = adminRepository.register(name, PasswordHasher.hash(password));
+        return saved ? null : "This username is already taken. Please choose another.";
+    }
 }

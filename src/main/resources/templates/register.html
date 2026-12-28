@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiki - Register</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav th:replace="~{fragments/navbar :: navbar(null)}"></nav>
+
+    <main class="panel">
+        <header class="panel-head">
+            <img th:src="@{/images/logo.svg}" alt="Wiki logo" class="brand-logo">
+            <h1>Create an Account</h1>
+            <p>Sign up to manage articles and categories</p>
+        </header>
+
+        <p class="alert" th:if="${error}" th:text="${error}">Error message.</p>
+
+        <form class="form" method="post" th:action="@{/register}" id="registerForm" novalidate>
+            <label>
+                <span>Username</span>
+                <input type="text" name="username" id="username" placeholder="Choose a username" required>
+            </label>
+            <label>
+                <span>Password</span>
+                <input type="password" name="password" id="password" placeholder="Choose a password" required>
+            </label>
+            <label>
+                <span>Confirm Password</span>
+                <input type="password" name="confirm" id="confirm" placeholder="Repeat your password" required>
+            </label>
+            <p class="field-error" id="registerError"></p>
+            <button type="submit" class="btn-primary">Register</button>
+        </form>
+
+        <footer class="hint">
+            Already have an account? <a th:href="@{/login}">Log in</a>
+        </footer>
+    </main>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+    <script th:src="@{/js/validation.js}"></script>
+</body>
+</html>

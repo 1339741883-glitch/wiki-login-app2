@@ -17,6 +17,7 @@
         </header>
 
         <p class="alert" th:if="${showError}">Wrong username or password. Please try again.</p>
+        <p class="alert success" th:if="${showRegistered}">Account created. You can log in now.</p>
 
         <form class="form" method="post" th:action="@{/login}" id="loginForm" novalidate>
             <label>
@@ -34,6 +35,9 @@
         <footer class="hint">
             <strong>Test account</strong>
             <code>username: 1</code> <code>password: 1</code>
+        </footer>
+        <footer class="hint">
+            New here? <a th:href="@{/register}">Create an account</a>
         </footer>
     </main>
 

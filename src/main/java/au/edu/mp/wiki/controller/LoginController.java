@@ -33,8 +33,10 @@ public class LoginController {
 
     @GetMapping("/login")
     public String showLogin(@RequestParam(name = "invalid", required = false) String invalid,
+                            @RequestParam(name = "registered", required = false) String registered,
                             Model model) {
         model.addAttribute("showError", invalid != null);
+        model.addAttribute("showRegistered", registered != null);
         return "login";
     }
 
@@ -48,6 +50,30 @@ public class LoginController {
             return "redirect:/admin/articles";
         }
         return "redirect:/login?invalid=1";
+    }
+
+    /** Blank registration form for a new account. */
+    @GetMapping("/register")
+    public String showRegister(@RequestParam(name = "error", required = false) String error,
+                               Model model) {
+        if (error != null) {
+            model.addAttribute("error", error);
+        }
+        return "register";
+    }
+
+    /** Validates the form and saves the new account. */
+    @PostMapping("/register")
+    public String doRegister(@RequestParam String username,
+                             @RequestParam String password,
+                             @RequestParam String confirm,
+                             Model model) {
+        String result = loginService.register(username, password, confirm);
+        if (result != null) {
+            model.addAttribute("error", result);
+            return "register";
+        }
+        return "redirect:/login?registered=1";
     }
 
     @GetMapping("/logout")

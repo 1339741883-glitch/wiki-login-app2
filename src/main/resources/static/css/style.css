@@ -72,6 +72,7 @@ h2 { font-size: 19px; }
     background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca;
     padding: 10px 12px; border-radius: 8px; font-size: 13px; margin-bottom: 16px;
 }
+.alert.success { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
 .field-error { color: #b91c1c; font-size: 13px; min-height: 18px; margin: 6px 0; }
 .form label { display: block; margin-bottom: 16px; font-size: 14px; }
 .form label span { display: block; color: #4c1d95; margin-bottom: 6px; font-weight: 600; }
