@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiki - Delete Category</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav th:replace="~{fragments/navbar :: navbar(${loggedInUser})}"></nav>
+
+    <main class="container panel narrow">
+        <h1>Delete Category?</h1>
+        <p>Are you sure you want to delete the category:
+            <strong th:text="${category.name}">History</strong>?
+        </p>
+        <p class="meta" th:if="${articleCount > 0}">
+            This category still has <span th:text="${articleCount}">0</span> article(s).
+            Delete those articles first, or move them to another category.
+        </p>
+        <p class="meta" th:if="${articleCount == 0}">This action cannot be undone.</p>
+
+        <div class="form-actions">
+            <form th:if="${articleCount == 0}"
+                  method="post" th:action="@{/admin/categories/delete/{id}(id=${category.id})}">
+                <button type="submit" class="btn-danger">Delete</button>
+            </form>
+            <a class="btn-ghost" th:href="@{/admin/categories}">Cancel</a>
+        </div>
+    </main>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

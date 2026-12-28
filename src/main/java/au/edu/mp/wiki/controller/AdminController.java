@@ -135,8 +135,14 @@ public class AdminController {
         if (notLoggedIn(session)) {
             return "redirect:/login";
         }
+        var categories = categoryService.listAll();
+        java.util.Map<Integer, Long> articleCounts = new java.util.HashMap<>();
+        for (var category : categories) {
+            articleCounts.put(category.id(), categoryService.countArticles(category.id()));
+        }
         model.addAttribute("loggedInUser", session.getAttribute(LoginController.SESSION_USER));
-        model.addAttribute("categories", categoryService.listAll());
+        model.addAttribute("categories", categories);
+        model.addAttribute("articleCounts", articleCounts);
         return "admin/categories";
     }
 
@@ -149,6 +155,32 @@ public class AdminController {
             return "redirect:/login";
         }
         categoryService.create(name, description);
+        return "redirect:/admin/categories";
+    }
+
+    /** Delete confirmation page for a category. */
+    @GetMapping("/admin/categories/delete/{id}")
+    public String confirmDeleteCategory(@PathVariable int id, HttpSession session, Model model) {
+        if (notLoggedIn(session)) {
+            return "redirect:/login";
+        }
+        var category = categoryService.getById(id);
+        if (category.isEmpty()) {
+            return "redirect:/admin/categories";
+        }
+        model.addAttribute("loggedInUser", session.getAttribute(LoginController.SESSION_USER));
+        model.addAttribute("category", category.get());
+        model.addAttribute("articleCount", categoryService.countArticles(id));
+        return "admin/category-confirm-delete";
+    }
+
+    /** Performs the category deletion after the admin confirms. */
+    @PostMapping("/admin/categories/delete/{id}")
+    public String deleteCategory(@PathVariable int id, HttpSession session) {
+        if (notLoggedIn(session)) {
+            return "redirect:/login";
+        }
+        categoryService.delete(id);
         return "redirect:/admin/categories";
     }
 }

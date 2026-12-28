@@ -47,9 +47,18 @@ public class CategoryService {
         return true;
     }
 
-    /** Removes a category and returns the number of articles still attached. */
-    public void delete(int id) {
-        categoryRepository.deleteById(id);
+    /**
+     * Removes a category. A category that still has articles attached cannot
+     * be deleted, so those articles are not left pointing at a missing group.
+     *
+     * @return true when the category was deleted, false when it still has articles
+     */
+    public boolean delete(int id) {
+        if (articleRepository.findByCategoryId(id).isEmpty()) {
+            categoryRepository.deleteById(id);
+            return true;
+        }
+        return false;
     }
 
     /** Counts how many articles sit under a category. */
