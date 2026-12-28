@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiki - Article Form</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav th:replace="~{fragments/navbar :: navbar(${loggedInUser})}"></nav>
+
+    <main class="container panel narrow">
+        <h1 th:text="${article.isPresent()} ? 'Edit Article' : 'Create New Article'">Create New Article</h1>
+        <p class="alert" th:if="${error}" th:text="${error}">Error message.</p>
+
+        <form class="form" method="post" th:action="@{/admin/articles/save}" id="articleForm" novalidate>
+            <input type="hidden" name="id" th:if="${article.isPresent()}" th:value="${article.get().id}">
+
+            <label>
+                <span>Title</span>
+                <input type="text" name="title" id="title" maxlength="120"
+                       th:value="${article.isPresent()} ? ${article.get().title()} : ''" required>
+            </label>
+
+            <label>
+                <span>Category</span>
+                <select name="categoryId" id="categoryId" required>
+                    <option value="">-- Choose a category --</option>
+                    <option th:each="category : ${categories}" th:value="${category.id}"
+                            th:text="${category.name}"
+                            th:selected="${article.isPresent() and article.get().categoryId() == category.id}">
+                    </option>
+                </select>
+            </label>
+
+            <label>
+                <span>Body</span>
+                <textarea name="body" id="body" rows="8" required
+                          th:text="${article.isPresent()} ? ${article.get().body()} : ''"></textarea>
+            </label>
+
+            <p class="field-error" id="articleError"></p>
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">Save Article</button>
+                <a class="btn-ghost" th:href="@{/admin/articles}">Cancel</a>
+            </div>
+        </form>
+    </main>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+    <script th:src="@{/js/validation.js}"></script>
+</body>
+</html>

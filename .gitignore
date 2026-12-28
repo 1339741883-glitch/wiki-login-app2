@@ -1,0 +1,7 @@
+target/
+app-run.log
+
+# Office temporary lock files
+~$*
+
+.github/modernize/.runtime/

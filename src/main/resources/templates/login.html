@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiki - Log in</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav th:replace="~{fragments/navbar :: navbar(null)}"></nav>
+
+    <main class="panel">
+        <header class="panel-head">
+            <img th:src="@{/images/logo.svg}" alt="Wiki logo" class="brand-logo">
+            <h1>Admin Log in</h1>
+            <p>Sign in to manage articles and categories</p>
+        </header>
+
+        <p class="alert" th:if="${showError}">Wrong username or password. Please try again.</p>
+
+        <form class="form" method="post" th:action="@{/login}" id="loginForm" novalidate>
+            <label>
+                <span>Username</span>
+                <input type="text" name="username" id="username" placeholder="e.g. 1" required>
+            </label>
+            <label>
+                <span>Password</span>
+                <input type="password" name="password" id="password" placeholder="Your password" required>
+            </label>
+            <p class="field-error" id="loginError"></p>
+            <button type="submit" class="btn-primary">Log in</button>
+        </form>
+
+        <footer class="hint">
+            <strong>Test account</strong>
+            <code>username: 1</code> <code>password: 1</code>
+        </footer>
+    </main>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+    <script th:src="@{/js/validation.js}"></script>
+</body>
+</html>

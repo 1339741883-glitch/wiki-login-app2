@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiki - Category</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav th:replace="~{fragments/navbar :: navbar(${loggedInUser})}"></nav>
+
+    <main class="container">
+        <h1 th:text="${category.name}">Category</h1>
+        <p class="meta" th:text="${category.description}">Category description.</p>
+
+        <div class="article-list">
+            <article class="article-card" th:each="article : ${articles}">
+                <h2><a th:href="@{/article/{id}(id=${article.id})}" th:text="${article.title}">Title</a></h2>
+                <p th:text="${#strings.abbreviate(article.body, 140)}">Preview text…</p>
+                <a class="read-more" th:href="@{/article/{id}(id=${article.id})}">Read more &gt;&gt;</a>
+            </article>
+            <p class="empty" th:if="${#lists.isEmpty(articles)}">No articles in this category yet.</p>
+        </div>
+    </main>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

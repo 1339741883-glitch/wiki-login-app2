@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiki - Home</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav th:replace="~{fragments/navbar :: navbar(${loggedInUser})}"></nav>
+
+    <main class="container">
+        <h1>Recent Articles</h1>
+        <div class="article-list">
+            <article class="article-card" th:each="article : ${recentArticles}">
+                <h2><a th:href="@{/article/{id}(id=${article.id})}" th:text="${article.title}">Title</a></h2>
+                <p class="meta" th:text="'Created: ' + ${article.formattedDate()}">Created: 20 Mar 2023</p>
+                <p th:text="${#strings.abbreviate(article.body, 140)}">Preview text…</p>
+                <a class="read-more" th:href="@{/article/{id}(id=${article.id})}">Read more &gt;&gt;</a>
+            </article>
+        </div>
+    </main>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

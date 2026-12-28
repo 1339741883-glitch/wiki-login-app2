@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiki - Admin Articles</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav th:replace="~{fragments/navbar :: navbar(${loggedInUser})}"></nav>
+
+    <main class="container admin-page">
+        <div class="admin-head">
+            <h1>All Articles</h1>
+            <div class="admin-actions">
+                <a class="btn-primary" th:href="@{/admin/articles/new}">Create New Article</a>
+                <a class="btn-primary" th:href="@{/admin/categories}">Create New Category</a>
+            </div>
+        </div>
+
+        <div class="article-list">
+            <article class="article-card" th:each="article : ${articles}">
+                <h2>
+                    <a th:href="@{/article/{id}(id=${article.id})}" th:text="${article.title}">Title</a>
+                    <span class="admin-links">
+                        <a th:href="@{/admin/articles/edit/{id}(id=${article.id})}">Edit</a> |
+                        <a th:href="@{/admin/articles/delete/{id}(id=${article.id})}">Delete</a>
+                    </span>
+                </h2>
+                <p th:text="${#strings.abbreviate(article.body, 140)}">Preview text…</p>
+                <a class="read-more" th:href="@{/article/{id}(id=${article.id})}">Read more &gt;&gt;</a>
+            </article>
+            <p class="empty" th:if="${#lists.isEmpty(articles)}">No articles yet.</p>
+        </div>
+    </main>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>
